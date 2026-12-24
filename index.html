@@ -12,7 +12,7 @@ const hoje=new Date();mes.value=hoje.toISOString().slice(0,7);diaMapa.value=hoje
 function salvar(){localStorage.setItem('escalaMes',JSON.stringify(dados))}
 function chave(f,d){return f+'|'+d}
 function padrao(p){let[a,b]=p.split('-').map(Number);return{entrada:a,saida:b,setor:'',almoco:a>=19?'01:00':'12:00',folga:false}}
-function info(fi,data){let f=dados.funcionarios[fi];return dados.dias[chave(fi,data)]||{...padrao(f.padrao),setor:f.setor}}
+function info(fi,data){let f=dados.funcionarios[fi];let salvo=dados.dias[chave(fi,data)];if(salvo)return salvo;let dow=new Date(data+'T12:00:00').getDay();if(dow===0||dow===6)return{...padrao(f.padrao),setor:f.setor,folga:true};return{...padrao(f.padrao),setor:f.setor}}
 function fmt(h){return String(h).padStart(2,'0')+'h'}
 function render(){let[y,m]=mes.value.split('-').map(Number);let total=new Date(y,m,0).getDate();titulo.textContent=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 cab.innerHTML='<th>Funcionário</th>'+Array.from({length:total},(_,i)=>{let d=new Date(y,m-1,i+1);return `<th>${i+1}<br>${d.toLocaleDateString('pt-BR',{weekday:'short'})}</th>`}).join('');
